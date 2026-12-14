@@ -1,0 +1,25 @@
+{
+  "name": "apick-debarred-company-screen",
+  "version": "1.0.0",
+  "description": "입찰 제재 업체 스크리닝 — 사업자번호 목록이 입찰 참가 제한 등 제재 이력에 있는지 일괄 확인합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "debarred-company-screen": "bin/debarred-company-screen.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/debarred-company-screen.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "compliance",
+    "procurement"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

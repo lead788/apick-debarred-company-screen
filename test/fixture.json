@@ -1,0 +1,50 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "사업자번호",
+  "sampleCsv": "사업자번호,메모\r\n1234567890,행1\r\n2345678901,행2\r\n",
+  "sampleValues": [
+    "1234567890",
+    "2345678901"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/debarred_company": {
+      "business_no": "1234567890",
+      "checked_at": "2026-11-17T12:00:00.000Z",
+      "status": "no_active_sanctions",
+      "count": 0,
+      "sanctions": [],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "상태": "no_active_sanctions",
+    "제재 건수": 0
+  },
+  "expectedRows": [
+    {
+      "입력값": "1234567890",
+      "상태": "no_active_sanctions",
+      "제재 건수": 0,
+      "조회 시각": "2026-11-17T12:00:00.000Z",
+      "처리상태": "완료",
+      "플래그": ""
+    },
+    {
+      "입력값": "2345678901",
+      "상태": "no_active_sanctions",
+      "제재 건수": 0,
+      "조회 시각": "2026-11-17T12:00:00.000Z",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/debarred_company",
+    "/rest/debarred_company"
+  ],
+  "expectedFirstParams": {
+    "bizno": "1234567890"
+  }
+}

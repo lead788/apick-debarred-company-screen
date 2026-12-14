@@ -1,0 +1,62 @@
+{
+  "id": "apick-debarred-company-screen",
+  "bin": "debarred-company-screen",
+  "title": "입찰 제재 업체 스크리닝",
+  "description": "사업자번호 목록이 입찰 참가 제한 등 제재 이력에 있는지 일괄 확인합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "사업자번호",
+    "alias": [],
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/debarred_company",
+      "params": {
+        "bizno": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상태",
+      "path": [
+        "status"
+      ]
+    },
+    {
+      "name": "제재 건수",
+      "path": [
+        "count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "조회 시각",
+      "path": [
+        "checked_at"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "제재 이력 있음",
+      "when": [
+        {
+          "col": "제재 건수",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "제재 이력 업체"
+    }
+  ]
+}
